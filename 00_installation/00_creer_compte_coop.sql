@@ -21,6 +21,9 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
       CREATE MATERIALIZED VIEW
    TO coop;
 
+-- pour lire les plans d'exécution (DBMS_XPLAN.DISPLAY_CURSOR)
+GRANT SELECT ANY DICTIONARY TO coop;
+
 SELECT username, default_tablespace, account_status
   FROM dba_users
  WHERE username = 'COOP';
