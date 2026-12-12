@@ -1,11 +1,3 @@
-// Collection MongoDB shardée : les commandes de la coopérative, une zone par site.
-// Cluster du kit (2-mongodb-cluster), démarré et initialisé (docker compose run --rm init).
-// Depuis la racine du dépôt :
-//   docker cp donnees/commandes.csv mongos:/tmp/
-//   docker cp donnees/paniers.csv mongos:/tmp/
-//   docker cp L6_distribution/mongodb/17_sharding.js mongos:/tmp/
-//   docker exec -it mongos mongosh --quiet --file /tmp/17_sharding.js
-// Le script peut être relancé.
 
 const fs = require('fs');
 const SITES = { 2: 'ANGERS', 3: 'LAVAL', 4: 'LE_MANS' };

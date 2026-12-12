@@ -1,9 +1,4 @@
--- Vue matérialisée : chiffre d'affaires par site et par mois.
--- À lancer avec BDD-coop, après 10_requetes_lentes.sql.
--- Le tableau de bord du siège relit ce chiffre sans cesse (C5, R6). Au lieu de relire
--- les 370 000 commandes à chaque fois, on garde le résultat calculé (78 lignes).
--- ENABLE QUERY REWRITE : Oracle utilise la vue tout seul quand la requête s'y prête,
--- sans qu'on change la requête.
+
 
 DROP MATERIALIZED VIEW IF EXISTS MV_CA_SITE_MOIS;
 

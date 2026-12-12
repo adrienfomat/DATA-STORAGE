@@ -1,15 +1,3 @@
--- Cassandra : l'historique des commandes de chaque client.
--- Kit 3-nosql, profil cassandra. Depuis la racine du dépôt :
---   docker cp donnees/commandes.csv cassandra:/tmp/
---   docker cp L7_nosql/cassandra/19_cassandra_historique.cql cassandra:/tmp/
---   docker exec -it cassandra cqlsh -f /tmp/19_cassandra_historique.cql
--- Le script peut être relancé.
---
--- Besoin : « mes commandes » sur le site, la page la plus consultée pendant le pic.
--- Une table par requête : la clé de partition est le client, les commandes y sont rangées
--- de la plus récente à la plus ancienne. Toutes les commandes d'un client sont sur le même
--- nœud, déjà triées : une seule lecture, quel que soit le volume total.
-
 DROP KEYSPACE IF EXISTS coop;
 CREATE KEYSPACE coop WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 USE coop;

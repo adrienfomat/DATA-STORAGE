@@ -1,16 +1,4 @@
--- Répartition de la base par site.
--- À lancer avec BDD-system (F5), après L5. Le script peut être relancé.
---
--- Nous n'avons qu'une instance Oracle : chaque site est simulé par un utilisateur (un schéma).
---   ANGERS_USER, LAVAL_USER, LEMANS_USER : les données de chaque site
---   SIEGE_USER : le siège de Paris, qui ne garde que les fermes et lit le reste par des liens
---
--- Fragments :
---   PANIER_s   = sélection ID_FERME = s (PANIER)
---   COMMANDE_s = COMMANDE semi-jointure PANIER_s (le site d'une commande est celui de son panier)
---   CLIENT_s   = sélection ID_FERME = s (CLIENT : chaque client est rattaché à son site)
 
--- 1. Répartition mesurée dans la base centralisée : c'est elle qui justifie le découpage
 SELECT f.ID_FERME, f.VILLE,
        (SELECT COUNT(*) FROM COOP.PANIER p WHERE p.ID_FERME = f.ID_FERME) AS PANIERS,
        (SELECT COUNT(*) FROM COOP.COMMANDE c JOIN COOP.PANIER p ON p.ID_PANIER = c.ID_PANIER

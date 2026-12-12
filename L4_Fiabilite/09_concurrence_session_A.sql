@@ -1,9 +1,3 @@
--- Anomalie de concurrence : session A.
--- Ouvrir deux feuilles NON partagées sur BDD-coop (Ctrl+Maj+N) : une pour A, une pour B.
--- Jouer les étapes une par une (Ctrl+Entrée), dans l'ordre des numéros, en passant d'une feuille
--- à l'autre. Les étapes de B sont dans 09_concurrence_session_B.sql.
-
--- ===== Partie 1 : l'anomalie (pas de verrou) =====
 
 -- A1 : un panier de test avec UNE seule place
 DELETE FROM COMMANDE WHERE ID_PANIER = 900009;

@@ -1,7 +1,3 @@
--- Le fichier des commandes "à plat" : une ligne par commande, avec tout le client,
--- tout le panier et les deux fermes (celle du client et celle du panier).
--- À lancer avec BDD-coop, après les scripts de L2.
-
 BEGIN
     EXECUTE IMMEDIATE 'DROP TABLE COMMANDE_A_PLAT PURGE';
 EXCEPTION

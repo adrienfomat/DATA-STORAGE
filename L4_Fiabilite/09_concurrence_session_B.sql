@@ -1,10 +1,4 @@
--- Anomalie de concurrence : session B.
--- À jouer dans une deuxième feuille NON partagée sur BDD-coop (Ctrl+Maj+N),
--- en alternance avec 09_concurrence_session_A.sql.
 
--- ===== Partie 1 : l'anomalie (pas de verrou) =====
-
--- B3 : B regarde les places libres -> 1 (A n'a pas encore commandé)
 SELECT PKG_COMMANDE.PLACES_RESTANTES(900009) AS PLACES_LIBRES FROM DUAL;
 
 -- B5 : B a vu 1 place, il commande (après la commande de A)

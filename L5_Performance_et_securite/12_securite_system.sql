@@ -1,13 +1,4 @@
--- Sécurité : rôles, comptes, vue de restriction, sécurité par ligne et masquage.
--- À lancer avec BDD-system, après 11_vue_materialisee.sql.
--- Le script peut être relancé : le premier bloc supprime ce qu'il a créé la fois d'avant.
---
--- Deux profils :
---  - COMPTABLE (siège) : les montants des commandes, sans aucune donnée sur les personnes ;
---  - RESP_ANGERS (responsable du site d'Angers) : les clients et les commandes de son site
---    seulement (sécurité par ligne), avec l'e-mail et le téléphone masqués.
 
--- Remise à zéro
 BEGIN
     FOR p IN (SELECT OBJECT_NAME, POLICY_NAME FROM DBA_POLICIES WHERE OBJECT_OWNER = 'COOP') LOOP
         DBMS_RLS.DROP_POLICY('COOP', p.OBJECT_NAME, p.POLICY_NAME);

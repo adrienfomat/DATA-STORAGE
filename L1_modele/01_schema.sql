@@ -1,7 +1,3 @@
--- Création des tables de la coopérative
--- À lancer avec la connexion BDD-coop.
--- Le script peut être relancé : il supprime d'abord les tables.
-
 BEGIN
     FOR t IN (SELECT table_name FROM user_tables
                WHERE table_name IN ('COMMANDE', 'COMMANDE_GROUPEE', 'PANIER', 'CLIENT', 'FERME'))

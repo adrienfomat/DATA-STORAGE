@@ -1,9 +1,3 @@
--- Ce que voit chaque compte, et ce qu'il ne voit pas.
--- À lancer après 12_securite_system.sql, chaque bloc dans la connexion indiquée.
--- Créer d'abord dans SQL Developer deux connexions sur FREEPDB1 (même hôte et port que BDD-coop) :
---   BDD-comptable   utilisateur comptable     mot de passe compta
---   BDD-angers      utilisateur resp_angers   mot de passe angers
-
 -- ===== Bloc 1 : connexion BDD-comptable =====
 
 -- 1a. Il voit les montants par site (mêmes chiffres que C5)

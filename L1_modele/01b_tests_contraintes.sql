@@ -1,5 +1,3 @@
--- Tests des contraintes (connexion BDD-coop, après 01_schema.sql)
--- Les tests T1 à T6 doivent être refusés. On finit par un ROLLBACK.
 
 INSERT INTO FERME VALUES (1, 'Siège', 'Paris', 'siège', NULL);
 INSERT INTO FERME VALUES (2, 'Site Angers', 'Angers', 'site', 1);

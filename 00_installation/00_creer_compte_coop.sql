@@ -1,7 +1,3 @@
--- Création du compte COOP (propriétaire des tables du projet)
--- À lancer avec la connexion BDD-system.
--- Si le compte existe déjà, il est supprimé puis recréé.
-
 DECLARE
     v_nb NUMBER;
 BEGIN

@@ -1,9 +1,4 @@
--- Dix requêtes métier sur la base de la coopérative.
--- À lancer avec BDD-coop, après 03_valeurs_controle.sql (qui crée la vue V_COMMANDE_VALIDE).
--- Sauf mention contraire, on ne travaille que sur les commandes valides.
 
--- R1 (jointure externe) : nombre de paniers et de commandes valides par ferme,
--- en gardant aussi les fermes qui ne proposent aucun panier (le siège).
 SELECT f.ID_FERME, f.VILLE, f.ROLE,
        COUNT(DISTINCT p.ID_PANIER) AS NB_PANIERS,
        COUNT(v.ID_COMMANDE) AS NB_COMMANDES_VALIDES

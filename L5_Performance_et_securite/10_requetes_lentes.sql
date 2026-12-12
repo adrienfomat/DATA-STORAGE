@@ -1,10 +1,4 @@
--- Trois requêtes lentes, mesurées avant et après optimisation.
--- À lancer avec BDD-coop, après L4.
--- Chaque requête est exécutée avec GATHER_PLAN_STATISTICS, puis on affiche le plan réel :
--- la colonne Buffers donne le nombre de blocs lus.
--- Toujours lancer la ligne du plan juste après sa requête, sans rien exécuter entre les deux.
 
--- Remise à zéro (le script peut être relancé)
 DROP INDEX IF EXISTS IX_CLIENT_PERSONNE;
 DROP INDEX IF EXISTS IX_COMMANDE_DATE_MONTANT;
 DROP INDEX IF EXISTS IX_CLIENT_EMAIL_NORM;

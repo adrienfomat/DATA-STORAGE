@@ -1,8 +1,4 @@
--- Le siège : liens vers les sites et vues globales.
--- À lancer avec BDD-siege (siege_user / siege_pass), après 13_sites_et_fragments.sql.
--- Le siège interroge les vues sans savoir sur quel site sont les données.
 
--- 1. Un lien par site (ici la même instance : hôte, port et service FREEPDB1)
 DROP DATABASE LINK IF EXISTS ANGERS_LINK;
 DROP DATABASE LINK IF EXISTS LAVAL_LINK;
 DROP DATABASE LINK IF EXISTS LEMANS_LINK;

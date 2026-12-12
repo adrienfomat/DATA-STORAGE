@@ -1,11 +1,3 @@
--- Triggers sur COMMANDE.
--- À lancer avec BDD-coop, après les scripts de L3.
---
--- Le premier trigger (TRG_COMMANDE_MONTANT) a été créé en L3 : il calcule ou contrôle le montant.
--- Ici on ajoute le journal d'audit : chaque ajout, modification ou suppression d'une commande
--- est noté avec l'utilisateur, la date et les anciennes / nouvelles valeurs.
--- Attention : ne pas relancer 02c après ce script, sinon le rechargement remplit le journal.
-
 BEGIN
     EXECUTE IMMEDIATE 'DROP TABLE AUDIT_COMMANDE PURGE';
 EXCEPTION

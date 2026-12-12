@@ -1,15 +1,4 @@
--- Passage des tables de transit vers les tables du modèle.
--- À lancer avec BDD-coop, après le chargement sqlldr.
--- Le script peut être relancé : il vide d'abord les tables.
---
--- Décisions sur les défauts :
---  - e-mail vide : la ligne est gardée (e-mail facultatif)
---  - clients en double (même e-mail normalisé) : les deux lignes sont gardées,
---    la plus récente pointe vers la plus ancienne (ID_CLIENT_PRINCIPAL)
---  - commande vers un panier inexistant : rejetée, motif RESSOURCE_INEXISTANTE
---  - montant négatif : rejetée, motif MONTANT_NEGATIF
---  - commande passée après le début du panier : gardée (elle passe les contraintes),
---    elle reste non valide pour les valeurs de contrôle
+
 
 DELETE FROM COMMANDE;
 DELETE FROM REJET_COMMANDE;

@@ -11,13 +11,14 @@ Buffers = blocs lus.
 
 | Requête | Avant | Blocs lus avant | Ce qu'on ajoute | Après | Blocs lus après |
 |---------|-------|-----------------|-----------------|-------|-----------------|
-| R4 : personnes sur les trois sites | | | index sur NVL(ID_CLIENT_PRINCIPAL, ID_CLIENT) | | |
-| Commandes du jour de pic | | | index couvrant (DATE_COMMANDE, MONTANT) | | |
-| Personne par e-mail normalisé | | | index sur LOWER(REPLACE(EMAIL, ' ')) | | |
+| R4 : personnes sur les trois sites | CLIENT lu en entier pour chaque personne (32,7 s) | 8 739 K | index sur NVL(ID_CLIENT_PRINCIPAL, ID_CLIENT) | INDEX RANGE SCAN IX_CLIENT_PERSONNE (3,6 s) | 1 487 K |
+| Commandes du jour de pic | TABLE ACCESS FULL COMMANDE | 2 460 | index couvrant (DATE_COMMANDE, MONTANT) | INDEX RANGE SCAN, sans lire la table | 17 |
+| Personne par e-mail normalisé | TABLE ACCESS FULL CLIENT | 247 | index sur LOWER(REPLACE(EMAIL, ' ')) | INDEX RANGE SCAN IX_CLIENT_EMAIL_NORM | 4 |
 
 R4 : la sous-requête retrouve les commandes d'une personne par `NVL(ID_CLIENT_PRINCIPAL, ID_CLIENT)`.
 Un index sur ID_CLIENT ne sert pas, puisque la condition porte sur une expression : CLIENT est relu
 en entier pour chaque personne et chaque site. L'index sur l'expression supprime cette relecture.
+Le reste du coût vient des boucles imbriquées sur COMMANDE et PANIER : la requête reste la plus chère.
 
 Jour de pic : l'index contient la date et le montant, donc la requête lit l'index seul,
 sans aller dans la table.
@@ -33,8 +34,8 @@ de la vue, sans que la requête change (opération MAT_VIEW REWRITE ACCESS dans 
 
 | | Blocs lus |
 |-|-----------|
-| Sans la vue | |
-| Avec la vue | |
+| Sans la vue | 2 713 |
+| Avec la vue | 2 |
 
 Limite : entre deux rafraîchissements, la vue peut être en retard sur les commandes.
 

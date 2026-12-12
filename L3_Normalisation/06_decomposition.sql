@@ -1,12 +1,4 @@
--- Décomposition et dénormalisation.
--- À lancer avec BDD-coop, après 05_commandes_a_plat.sql.
---
--- La table à plat se découpe en FERME, CLIENT, PANIER, COMMANDE_GROUPEE et COMMANDE,
--- ce qui correspond au modèle de L1, à une colonne près : CLIENT.VILLE.
--- La DF4 (VILLE_CLIENT -> ID_FERME_CLIENT) montre que la ville du client
--- est en fait la ville de son site : on la retire de CLIENT, elle se retrouve dans FERME.
 
--- 1. Avant de supprimer la colonne : la ville du client est toujours celle de sa ferme ?
 SELECT COUNT(*) AS CLIENTS, 
        SUM(CASE WHEN cl.VILLE = f.VILLE THEN 1 ELSE 0 END) AS MEME_VILLE
   FROM CLIENT cl

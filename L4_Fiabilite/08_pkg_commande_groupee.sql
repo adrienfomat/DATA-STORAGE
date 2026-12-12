@@ -1,12 +1,3 @@
--- Package de la commande groupée multi-sites.
--- À lancer avec BDD-coop, après 07_triggers.sql.
---
--- COMMANDER_GROUPE enregistre en une fois les commandes d'un client sur plusieurs paniers
--- (au moins deux sites différents). C'est tout ou rien : si un seul panier n'a plus assez
--- de places, ou si un panier a déjà commencé, aucune commande du groupe n'est gardée.
--- Chaque panier est verrouillé (FOR UPDATE) avant de compter ses places : deux clients
--- ne peuvent pas prendre la même dernière place (voir 09_concurrence).
-
 CREATE OR REPLACE TYPE T_LISTE_PANIERS AS TABLE OF NUMBER;
 /
 

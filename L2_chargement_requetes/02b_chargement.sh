@@ -1,8 +1,3 @@
-#!/bin/sh
-# Chargement des CSV dans les tables de transit avec sqlldr.
-# À lancer depuis la racine du dépôt, après 02a_tables_transit.sql :
-#   sh L2_chargement_requetes/02b_chargement.sh
-# Le conteneur Oracle du kit s'appelle oracle-bdd (on peut en donner un autre en argument).
 
 CONTENEUR=${1:-oracle-bdd}
 

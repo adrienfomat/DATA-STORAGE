@@ -1,9 +1,3 @@
--- Panne du site d'Angers et reprise.
--- À jouer bloc par bloc, dans la connexion indiquée, après 14_siege_liens_vues.sql.
---
--- Principe : le siège garde une réplique des paniers d'Angers (vue matérialisée, rafraîchie
--- à la demande). Quand Angers tombe, la vue globale bascule sur la réplique : le catalogue
--- reste lisible, mais il peut dater du dernier rafraîchissement, et on ne peut plus commander.
 
 -- ===== Bloc 1 : BDD-siege, la réplique (avant la panne) =====
 DROP MATERIALIZED VIEW IF EXISTS MV_PANIER_ANGERS;

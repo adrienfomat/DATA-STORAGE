@@ -1,6 +1,3 @@
--- Tables de transit : les CSV y sont chargés tels quels, en texte.
--- À lancer avec la connexion BDD-coop, avant le chargement par sqlldr.
-
 BEGIN
     FOR t IN (SELECT table_name FROM user_tables
                WHERE table_name IN ('STG_FERME', 'STG_CLIENT', 'STG_PANIER', 'STG_COMMANDE', 'REJET_COMMANDE'))
